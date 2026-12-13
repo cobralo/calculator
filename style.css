@@ -1,85 +1,39 @@
 window.onload = function () {
-    let a = ''; // Первое число
-    let b = ''; // Второе число
-    let expressionResult = '';
-    let selectedOperation = null; // Текущая операция
-
+    let a = ''; let b = ''; let expressionResult = ''; let selectedOperation = null;
     const outputElement = document.getElementById("result");
     const digitButtons = document.querySelectorAll('[id^="btn_digit_"]');
 
-    
-    // ВСПОМОГАТЕЛЬНЫЕ ФУНКЦИИ
-    
-    
-    // Функция для обновления экрана
-    function updateDisplay(value) {
-        outputElement.innerHTML = value;
-    }
-
-    // Получить текущее число (на котором мы сейчас работаем)
-    function getCurrentNumber() {
-        return selectedOperation ? b : a;
-    }
-
-    // Установить текущее число
+    function updateDisplay(value) { outputElement.innerHTML = value; }
+    function getCurrentNumber() { return selectedOperation ? b : a; }
     function setCurrentNumber(value) {
-        if (selectedOperation) {
-            b = value.toString();
-            updateDisplay(b);
-        } else {
-            a = value.toString();
-            updateDisplay(a);
-        }
+        if (selectedOperation) { b = value.toString(); updateDisplay(b); }
+        else { a = value.toString(); updateDisplay(a); }
     }
 
-    // Задание 7: Факториал
     function factorial(n) {
         if (n < 0) return "Ошибка";
         if (n === 0 || n === 1) return 1;
         let result = 1;
-        for (let i = 2; i <= n; i++) {
-            result *= i;
-            if (result === Infinity) return "Ошибка";
-        }
+        for (let i = 2; i <= n; i++) { result *= i; if (result === Infinity) return "Ошибка"; }
         return result;
     }
 
-    
-    // ВВОД ЦИФР (включая Задание 8: кнопка 000)
-    
     function onDigitButtonClicked(digit) {
         if (!selectedOperation) {
-            if ((digit !== '.') || (digit === '.' && !a.includes('.'))) {
-                a += digit;
-            }
+            if ((digit !== '.') || (digit === '.' && !a.includes('.'))) { a += digit; }
             updateDisplay(a);
         } else {
-            if ((digit !== '.') || (digit === '.' && !b.includes('.'))) {
-                b += digit;
-                updateDisplay(b);
-            }
+            if ((digit !== '.') || (digit === '.' && !b.includes('.'))) { b += digit; updateDisplay(b); }
         }
     }
 
     digitButtons.forEach(button => {
-        button.onclick = function () {
-            const digitValue = button.innerHTML;
-            onDigitButtonClicked(digitValue);
-        };
+        button.onclick = function () { onDigitButtonClicked(button.innerHTML); };
     });
 
-    
-    // БАЗОВЫЕ ОПЕРАЦИИ (+ - * /)
-    
     function setOperation(op) {
         if (a === '') return;
-        
-        // Задания 9 и 10: Накапливаемое сложение и вычитание
-        // Если мы уже ввели второе число (b) и нажимаем новую операцию, 
-        // сначала считаем промежуточный результат.
-        if (b !== '') {
-            calculateResult();
-        }
+        if (b !== '') { calculateResult(); }
         selectedOperation = op;
     }
 
@@ -88,60 +42,32 @@ window.onload = function () {
     document.getElementById("btn_op_minus").onclick = () => setOperation('-');
     document.getElementById("btn_op_div").onclick = () => setOperation('/');
 
-    
-    // КНОПКА РАВНО
-    
     function calculateResult() {
         if (a === '' || b === '' || !selectedOperation) return;
-
         switch (selectedOperation) {
             case 'x': expressionResult = (+a) * (+b); break;
             case '+': expressionResult = (+a) + (+b); break;
             case '-': expressionResult = (+a) - (+b); break;
             case '/': expressionResult = (+b) === 0 ? "Ошибка" : (+a) / (+b); break;
         }
-
-        a = expressionResult.toString();
-        b = '';
-        selectedOperation = null;
-        updateDisplay(a);
+        a = expressionResult.toString(); b = ''; selectedOperation = null; updateDisplay(a);
     }
 
     document.getElementById("btn_op_equal").onclick = calculateResult;
-
-    
-    // КНОПКА ОЧИСТКИ (C)
-    
     document.getElementById("btn_op_clear").onclick = function () {
-        a = ''; b = ''; selectedOperation = null; expressionResult = '';
-        updateDisplay(0);
+        a = ''; b = ''; selectedOperation = null; expressionResult = ''; updateDisplay(0);
     };
 
-    
-    // ЗАДАНИЕ 1: Смена знака (+/-)
-    
     document.getElementById("btn_op_sign").onclick = function () {
         let current = getCurrentNumber();
-        if (current !== '' && current !== '0') {
-            let num = parseFloat(current) * -1;
-            setCurrentNumber(num);
-        }
+        if (current !== '' && current !== '0') { setCurrentNumber(parseFloat(current) * -1); }
     };
 
-    
-    // ЗАДАНИЕ 2: Процент (%)
-    
     document.getElementById("btn_op_percent").onclick = function () {
         let current = getCurrentNumber();
-        if (current !== '') {
-            let num = parseFloat(current) / 100;
-            setCurrentNumber(num);
-        }
+        if (current !== '') { setCurrentNumber(parseFloat(current) / 100); }
     };
 
-    
-    // ЗАДАНИЕ 3: Стирание назад (Backspace)
-    
     document.getElementById("btn_op_backspace").onclick = function () {
         let current = getCurrentNumber();
         if (current !== '') {
@@ -151,59 +77,32 @@ window.onload = function () {
         }
     };
 
-    
-    // ЗАДАНИЕ 4: Смена цвета фона страницы
-    
     document.getElementById("btn_bg_color").onclick = function () {
         const colors = ['#f0f0f0', '#ffe4e1', '#e0ffff', '#98fb98', '#ffdab9', '#d8bfd8'];
-        const randomColor = colors[Math.floor(Math.random() * colors.length)];
-        document.body.style.backgroundColor = randomColor;
+        document.body.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
     };
 
-    
-    // ЗАДАНИЕ 5: Квадратный корень (√)
-    
     document.getElementById("btn_op_sqrt").onclick = function () {
         let current = getCurrentNumber();
         if (current !== '') {
             let num = parseFloat(current);
-            if (num < 0) {
-                updateDisplay("Ошибка");
-            } else {
-                setCurrentNumber(Math.sqrt(num));
-            }
+            if (num < 0) { updateDisplay("Ошибка"); }
+            else { setCurrentNumber(Math.sqrt(num)); }
         }
     };
 
-    
-    // ЗАДАНИЕ 6: Возведение в квадрат (x²)
-    
     document.getElementById("btn_op_square").onclick = function () {
         let current = getCurrentNumber();
-        if (current !== '') {
-            let num = parseFloat(current);
-            setCurrentNumber(num * num);
-        }
+        if (current !== '') { setCurrentNumber(parseFloat(current) * parseFloat(current)); }
     };
 
-    
-    // ЗАДАНИЕ 7: Факториал (x!)
-    
     document.getElementById("btn_op_fact").onclick = function () {
         let current = getCurrentNumber();
-        if (current !== '') {
-            let num = parseInt(current);
-            setCurrentNumber(factorial(num));
-        }
+        if (current !== '') { setCurrentNumber(factorial(parseInt(current))); }
     };
 
-    
-    // ЗАДАНИЕ 11: Смена цвета окна вывода
-    
     document.getElementById("btn_out_color").onclick = function () {
         const colors = ['#494949', '#1e3c72', '#8b0000', '#006400', '#4b0082'];
-        const randomColor = colors[Math.floor(Math.random() * colors.length)];
-        outputElement.style.backgroundColor = randomColor;
+        outputElement.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
     };
-
 };
